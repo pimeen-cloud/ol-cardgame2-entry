@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a card duel of four elements</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="embers" width="1280" height="800" aria-hidden="true"></canvas>
+
+  <!-- Title screen -->
+  <section id="screen-title" class="screen">
+    <div class="title-suits" aria-hidden="true">
+      <span class="suit-chip flame">&#9650;</span>
+      <span class="suit-chip tide">&#9679;</span>
+      <span class="suit-chip grove">&#9632;</span>
+      <span class="suit-chip storm">&#9670;</span>
+    </div>
+    <h1 class="game-title">EMBERFALL<br><span>DUEL</span></h1>
+    <p class="tagline">Outplay the Ember Warden. Chain the four elements,<br>kindle combos, and burn her 30 life to ash.</p>
+    <div class="howto">
+      <div><b>Play cards</b> with mouse or keys <kbd>1</kbd>–<kbd>5</kbd>. Cards cost <span class="ember-dot">&#9679;</span> ember, refilled each turn.</div>
+      <div><b>Kindle:</b> two cards of one element in a turn deal +3 bonus. <b>Run:</b> three values in a row draw a card and heal 2.</div>
+      <div><b>Counter:</b> Flame beats Grove, Grove beats Storm, Storm beats Tide, Tide beats Flame — a counter hit deals +2.</div>
+    </div>
+    <button id="btn-start" class="big-btn">Start the duel &#9654;</button>
+    <p class="keys-hint"><kbd>Enter</kbd> start &nbsp;·&nbsp; <kbd>&larr;</kbd><kbd>&rarr;</kbd> choose &nbsp;·&nbsp; <kbd>Space</kbd> play &nbsp;·&nbsp; <kbd>E</kbd> end turn &nbsp;·&nbsp; <kbd>M</kbd> mute</p>
+  </section>
+
+  <!-- Battle table -->
+  <section id="screen-play" class="screen hidden">
+    <header id="hud">
+      <div class="hud-side">
+        <div class="hud-name warden-name">EMBER WARDEN <span id="warden-mood">watching you</span></div>
+        <div class="life-bar"><div id="warden-life-fill" class="life-fill warden-fill"></div><span id="warden-life-text" class="life-text">30 / 30 HP</span></div>
+        <div class="hud-sub"><span id="warden-shield" class="shield-tag">&#128737; 0 shield</span><span id="warden-burn" class="burn-tag hidden">&#128293; burning</span></div>
+      </div>
+      <div class="hud-center">
+        <div id="round-label">ROUND 1</div>
+        <div id="turn-label">Your turn</div>
+        <div id="score-label">Score 0</div>
+      </div>
+      <div class="hud-side right">
+        <div class="hud-name">YOU, THE SPARKSMITH</div>
+        <div class="life-bar"><div id="player-life-fill" class="life-fill player-fill"></div><span id="player-life-text" class="life-text">30 / 30 HP</span></div>
+        <div class="hud-sub"><span id="player-shield" class="shield-tag">&#128737; 0 shield</span><span id="player-burn" class="burn-tag hidden">&#128293; burning</span></div>
+      </div>
+    </header>
+
+    <div id="warden-row" class="hand-row" aria-label="Opponent hand"></div>
+
+    <div id="table-center">
+      <div id="deck-pile" class="pile"><div class="pile-card back"></div><span id="deck-count">deck 19</span></div>
+      <div id="arena">
+        <div id="played-slot"></div>
+        <div id="banner"></div>
+        <div id="log-line">The Warden shuffles a deck of living embers…</div>
+      </div>
+      <div id="discard-pile" class="pile"><div class="pile-card discard"></div><span id="discard-count">discard 0</span></div>
+    </div>
+
+    <div id="player-row" class="hand-row" aria-label="Your hand"></div>
+
+    <footer id="controls">
+      <div id="ember-tray" aria-label="Ember energy"></div>
+      <div id="combo-tray"></div>
+      <button id="btn-end" class="big-btn small">End turn <kbd>E</kbd></button>
+      <button id="btn-mute" class="ghost-btn" title="Mute (M)">&#128266;</button>
+    </footer>
+  </section>
+
+  <!-- Win screen -->
+  <section id="screen-win" class="screen hidden end-screen">
+    <div class="end-emblem win-emblem">&#9733;</div>
+    <h1 class="end-title win-title">VICTORY</h1>
+    <p class="tagline">The Ember Warden bows. The last ember is yours.</p>
+    <div class="end-stats" id="win-stats"></div>
+    <button id="btn-again-win" class="big-btn">Duel again &#9654;</button>
+    <p class="keys-hint"><kbd>Enter</kbd> or <kbd>R</kbd> to play again</p>
+  </section>
+
+  <!-- Loss screen -->
+  <section id="screen-loss" class="screen hidden end-screen">
+    <div class="end-emblem loss-emblem">&#10006;</div>
+    <h1 class="end-title loss-title">DEFEAT</h1>
+    <p class="tagline">Your spark gutters out — but embers remember. Rise and duel again.</p>
+    <div class="end-stats" id="loss-stats"></div>
+    <button id="btn-again-loss" class="big-btn">Try again &#9654;</button>
+    <p class="keys-hint"><kbd>Enter</kbd> or <kbd>R</kbd> to play again</p>
+  </section>
+
+  <div id="floaters" aria-hidden="true"></div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
